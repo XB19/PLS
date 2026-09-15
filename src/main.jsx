@@ -1,6 +1,7 @@
 import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ArrowDownRight, ArrowUpRight, Briefcase, Check, ChevronDown, Construction, CreditCard, Lightbulb, Mail, MapPin, Menu, Phone, Send, X, ZoomIn } from 'lucide-react'
+import { api } from './api'
 import './styles.css'
 
 const facts = [
@@ -25,68 +26,6 @@ const IMG = {
 }
 const bg = (url, w = 1600) => `url("${url}?auto=format&fit=crop&w=${w}&q=80")`
 
-const news = [
-  {
-    slug: 'ouverture-depot-gpl-lome', meta: 'Janvier 2025 · Actualité', image: IMG.seaDepot,
-    title: 'Ouverture officielle du dépôt GPL PLS à Lomé',
-    desc: "PLS inaugure son dépôt de stockage de propane et butane, renforçant l'offre GPL au Togo.",
-    body: [
-      "Power & Liquids Storage (PLS) a procédé à l'inauguration officielle de son dépôt de stockage de gaz de pétrole liquéfié (GPL) à Lomé, une étape majeure dans le renforcement de l'offre énergétique au Togo.",
-      "Conçu selon les normes internationales API 2510 et EN 13645, le dépôt dispose d'une capacité de stockage de 1 200 m³ dédiée au butane, avec des installations de surveillance HSE de dernière génération.",
-      "Cette ouverture permet à PLS de sécuriser l'approvisionnement des revendeurs et distributeurs de bouteilles de gaz sur le Grand Lomé, avec des livraisons quotidiennes, avant une extension progressive vers l'intérieur du pays.",
-    ],
-  },
-  {
-    slug: 'formation-hse-equipe', meta: 'Février 2025 · Sécurité', image: IMG.fieldWorker,
-    title: 'Formation HSE : notre équipe renforce ses compétences',
-    desc: 'Retour sur la session de formation annuelle HSE du personnel du dépôt PLS.',
-    body: [
-      "Chaque année, l'ensemble du personnel du dépôt PLS suit une session de formation HSE (Hygiène, Sécurité, Environnement) portant sur la manipulation du GPL, la prévention des fuites et les procédures d'intervention d'urgence.",
-      "Cette formation couvre notamment l'utilisation des capteurs de gaz, le contrôle de pression sur les cuves et le protocole en quatre étapes : détection, confinement, intervention, rapport.",
-      'Objectif affiché : zéro accident, zéro fuite, zéro incident environnemental sur l’ensemble des opérations du dépôt.',
-    ],
-  },
-  {
-    slug: 'extension-zone-plateaux', meta: 'Mars 2025 · Distribution', image: IMG.streetDelivery,
-    title: 'PLS étend sa zone de distribution dans la région des Plateaux',
-    desc: 'Nouveaux corridors de livraison GPL ouverts dans la région des Plateaux et vers l’intérieur du Togo.',
-    body: [
-      'PLS annonce l’ouverture de nouveaux corridors de livraison de GPL vers la région des Plateaux, renforçant sa présence au-delà du Grand Lomé et de la Région Maritime.',
-      'Cette extension s’inscrit dans la stratégie de PLS de desservir l’ensemble du territoire togolais, avec des livraisons programmées vers les Plateaux, la région Centrale, Kara et les Savanes selon la demande.',
-      'Les revendeurs et distributeurs de ces zones peuvent désormais passer commande directement auprès de l’équipe commerciale de PLS.',
-    ],
-  },
-  {
-    slug: 'propane-ou-butane-choisir', meta: 'Avril 2025 · Produits', image: IMG.gasFlame,
-    title: 'Propane ou butane : comment choisir pour votre activité ?',
-    desc: 'Guide pratique pour choisir le bon gaz selon votre usage : industriel, commercial ou domestique.',
-    body: [
-      'Le choix entre propane et butane dépend principalement de l’usage : le butane, plus économique, convient parfaitement à la consommation domestique et aux petits commerces, tandis que le propane s’adapte mieux aux usages industriels et aux environnements soumis à de basses températures.',
-      'Le butane présente une pression de vapeur plus basse et une évaporation moins performante sous 0°C, ce qui le rend particulièrement adapté à un usage en intérieur dans des conditions climatiques tempérées comme celles du Togo.',
-      'L’équipe commerciale de PLS accompagne chaque client dans le choix du produit et du volume adaptés à son activité.',
-    ],
-  },
-  {
-    slug: 'accord-sonabhy', meta: 'Mai 2025 · Partenariat', image: IMG.cylinderRows,
-    title: 'PLS signe un accord de distribution avec SONABHY',
-    desc: "Nouveau partenariat stratégique pour renforcer l'approvisionnement en GPL dans la sous-région ouest-africaine.",
-    body: [
-      'PLS a conclu un accord de distribution stratégique avec la SONABHY (Société Nationale Burkinabè des Hydrocarbures), afin de renforcer l’approvisionnement en GPL dans la sous-région ouest-africaine.',
-      'Ce partenariat permet d’optimiser les flux logistiques entre le dépôt de Lomé et les marchés voisins, dans le cadre des accords contractuels d’export encadrant les livraisons vers le Burkina Faso.',
-      'Il illustre la volonté de PLS de consolider sa position de fournisseur GPL de référence en Afrique de l’Ouest.',
-    ],
-  },
-  {
-    slug: 'export-butane-benin', meta: 'Mai 2025 · Distribution', image: IMG.cageTanks,
-    title: 'Premier export de butane vers le Bénin : une étape clé pour PLS',
-    desc: "PLS franchit une nouvelle étape avec son premier contrat d'exportation de butane vers le marché béninois.",
-    body: [
-      'PLS a réalisé son premier contrat d’exportation de butane vers le marché béninois, une étape importante dans le développement de ses activités à l’export.',
-      'Cette opération s’inscrit dans le cadre des accords contractuels encadrant les livraisons vers les pays voisins du Togo : Ghana, Bénin et Burkina Faso.',
-      'PLS entend poursuivre le développement de ces corridors d’export sous-région, en s’appuyant sur l’infrastructure et l’expertise du groupe PGS.',
-    ],
-  },
-]
 const routes = [
   { href: '#/', label: 'Accueil' },
   { href: '#/a-propos', label: 'À propos' },
@@ -100,14 +39,6 @@ const routes = [
     ],
   },
   { href: '#/contact', label: 'Contact' },
-]
-const jobs = [
-  { title: 'Opérateur de dépôt GPL', type: 'CDI · Temps plein', location: 'Lomé, Togo', desc: 'Vous assurez la manipulation des équipements de stockage et supervisez les opérations de chargement et déchargement du butane en toute sécurité.' },
-  { title: 'Technicien HSE / Sécurité industrielle', type: 'CDI · Temps plein', location: 'Lomé, Togo', desc: 'Vous veillez à l’application des normes HSE sur le dépôt, réalisez les inspections de sécurité et formez les équipes aux procédures d’urgence.' },
-  { title: 'Chauffeur poids lourd (matières dangereuses)', type: 'CDI · Temps plein', location: 'Grand Lomé & Région Maritime', desc: 'Vous assurez le transport du GPL vers nos clients dans le respect des règles de sécurité. Certification ADR ou équivalente exigée.' },
-  { title: 'Commercial / Chargé de clientèle', type: 'CDI · Temps plein', location: 'Lomé, Togo', desc: 'Vous développez et fidélisez le portefeuille de clients industriels, commerciaux et distributeurs GPL de PLS.' },
-  { title: 'Comptable / Administratif', type: 'CDI · Temps plein', location: 'Lomé, Togo', desc: 'Vous gérez la comptabilité générale, le suivi administratif et les obligations fiscales du dépôt.' },
-  { title: 'Ingénieur génie chimique / mécanique', type: 'CDI · Temps plein', location: 'Lomé, Togo', desc: 'Vous assurez le suivi technique des installations et la maintenance préventive des équipements de stockage GPL.' },
 ]
 const zencardOffers = [
   { title: 'ZenCard — Offre Spéciale', image: 'https://kapiconsult.tg/storage/kapi/zencard_pub2.jpg' },
@@ -178,30 +109,111 @@ function ProductCard() { return <div className="product-main"><div className="pr
 function OrderProcess() { return <div className="steps"><div><b>01</b><strong>Contactez-nous</strong><span>Remplissez le formulaire de devis ou appelez. Précisez produit, volume et fréquence.</span></div><div><b>02</b><strong>Étude du besoin</strong><span>Notre équipe étudie votre demande et vous propose une offre dans les 24 heures.</span></div><div><b>03</b><strong>Signature contrat</strong><span>Validation des termes et définition du planning de livraison.</span></div><div><b>04</b><strong>Livraison & Suivi</strong><span>Livraisons selon planning convenu. Suivi qualité et interlocuteur dédié.</span></div></div> }
 function PageIntro({ eyebrow, title, image, children }) { return <section className="page-intro">{image ? <div className="page-intro-image" style={{ backgroundImage: bg(image, 1900) }} /> : null}<div className="page-intro-overlay" /><div className="container"><p className="eyebrow light"><span /> {eyebrow}</p><h1>{title}</h1><p className="page-intro-copy">{children}</p></div></section> }
 function MediaBand({ image, caption }) { return <section className="media-band"><div className="media-band-img" style={{ backgroundImage: bg(image, 1900) }} /><div className="container"><p><span /> {caption}</p></div></section> }
-function NewsGrid({ items = news }) { return <div className="news-grid">{items.map((n) => <article key={n.slug}>{n.image ? <div className="news-thumb" style={{ backgroundImage: bg(n.image, 800) }} /> : null}<div className="news-body"><small>{n.meta}</small><h3>{n.title}</h3><p>{n.desc}</p><a href={`#/actualites/${n.slug}`}>Lire l’article <ArrowUpRight size={14} /></a></div></article>)}</div> }
-function NewsPage() { return <><PageIntro eyebrow="Actualités PLS" image={IMG.gasFlame} title={<>Actualités <em>PLS.</em></>}>Sécurité, distribution, partenariats : suivez les temps forts du dépôt PLS.</PageIntro><section className="section container"><NewsGrid /></section></> }
-function NewsArticlePage({ slug }) {
-  const article = news.find((n) => n.slug === slug)
-  if (!article) return <NewsPage />
-  const others = news.filter((n) => n.slug !== slug).slice(0, 3)
+function NewsGrid({ items }) { return <div className="news-grid">{items.map((n) => <article key={n.slug}>{n.image ? <div className="news-thumb" style={{ backgroundImage: bg(n.image, 800) }} /> : null}<div className="news-body"><small>{n.meta}</small><h3>{n.title}</h3><p>{n.excerpt}</p><a href={`#/actualites/${n.slug}`}>Lire l’article <ArrowUpRight size={14} /></a></div></article>)}</div> }
+function NewsPage() {
+  const [articles, setArticles] = useState(null)
+  const [error, setError] = useState('')
+  useEffect(() => { api.listArticles().then(setArticles).catch((err) => setError(err.message)) }, [])
   return <>
-    <PageIntro eyebrow={article.meta} image={article.image} title={article.title}>{article.desc}</PageIntro>
+    <PageIntro eyebrow="Actualités PLS" image={IMG.gasFlame} title={<>Actualités <em>PLS.</em></>}>Sécurité, distribution, partenariats : suivez les temps forts du dépôt PLS.</PageIntro>
+    <section className="section container">
+      {error ? <p className="api-error">{error}</p>
+        : !articles ? <p className="api-loading">Chargement des actualités…</p>
+          : articles.length === 0 ? <p className="api-loading">Aucune actualité publiée pour l’instant.</p>
+            : <NewsGrid items={articles} />}
+    </section>
+  </>
+}
+function NewsArticlePage({ slug }) {
+  const [article, setArticle] = useState(null)
+  const [others, setOthers] = useState([])
+  const [notFound, setNotFound] = useState(false)
+
+  useEffect(() => {
+    setArticle(null)
+    setNotFound(false)
+    api.getArticle(slug).then(setArticle).catch(() => setNotFound(true))
+    api.listArticles().then((all) => setOthers(all.filter((a) => a.slug !== slug).slice(0, 3))).catch(() => {})
+  }, [slug])
+
+  if (notFound) return <NewsPage />
+  if (!article) return <section className="section container"><p className="api-loading">Chargement de l’article…</p></section>
+
+  return <>
+    <PageIntro eyebrow={article.meta} image={article.image} title={article.title}>{article.excerpt}</PageIntro>
     <section className="section container article-page">
       <div className="article-body">
         {article.body.map((p) => <p key={p}>{p}</p>)}
       </div>
       <a className="text-link" href="#/actualites">Toutes les actualités <ArrowUpRight size={16} /></a>
     </section>
-    <section className="section container">
+    {others.length > 0 ? <section className="section container">
       <div className="partners-heading"><div><p className="eyebrow"><span /> À lire aussi</p><h2>Autres<br /><em>actualités.</em></h2></div></div>
       <NewsGrid items={others} />
-    </section>
+    </section> : null}
   </>
 }
-function QuoteForm() { return <form className="quote-form" action="mailto:commercial@pls.tg" method="post" encType="text/plain"><label>NOMS *<input name="NOMS" placeholder="Prénom Nom" required /></label><label>E-MAIL *<input type="email" name="E-MAIL" placeholder="email@societe.com" required /></label><label>SOCIÉTÉ *<input name="SOCIETE" placeholder="Votre entreprise" required /></label><label>TÉLÉPHONE *<input name="TELEPHONE" placeholder="+228 00 00 00 00" required /></label><fieldset><legend>PRODUIT SOUHAITÉ *</legend><label><input type="radio" name="PRODUIT" value="BUTANE" required /> BUTANE</label><label><input type="radio" name="PRODUIT" value="PROPANE" /> PROPANE</label><label><input type="radio" name="PRODUIT" value="LES DEUX" /> LES DEUX</label></fieldset><label>VOLUME ESTIMÉ *<select name="VOLUME" required><option value="">Sélectionner</option><option>Moins de 10 m³</option><option>10-50 m³</option><option>50-200 m³</option><option>Plus de 200 m³</option></select></label><label>FRÉQUENCE *<select name="FREQUENCE" required><option value="">Sélectionner</option><option>Hebdomadaire</option><option>Bimensuelle</option><option>Mensuelle</option><option>Trimestrielle</option><option>Ponctuelle</option></select></label><label>ZONE DE LIVRAISON *<select name="ZONE" required><option>Grand Lomé</option><option>Région Maritime</option><option>Intérieur du Togo</option><option>Export sous région</option></select></label><label>MESSAGE COMPLÉMENTAIRE *<textarea name="MESSAGE" placeholder="Précisez vos besoins spécifiques, délais, contraintes logistiques ..." required /></label><button className="button button-primary" type="submit">Envoyer ma demande de devis <ArrowUpRight size={17} /></button></form> }
+function QuoteForm() {
+  const [form, setForm] = useState({ noms: '', email: '', societe: '', telephone: '', produit: '', volume: '', frequence: '', zone: 'Grand Lomé', message: '' })
+  const [status, setStatus] = useState('idle')
+  const [error, setError] = useState('')
+
+  function set(field) { return (e) => setForm({ ...form, [field]: e.target.value }) }
+
+  async function submit(e) {
+    e.preventDefault()
+    setStatus('sending')
+    try {
+      await api.submit({
+        kind: 'devis', name: form.noms, email: form.email, phone: form.telephone, message: form.message,
+        extra: { societe: form.societe, produit: form.produit, volume: form.volume, frequence: form.frequence, zone: form.zone },
+      })
+      setStatus('sent')
+    } catch (err) {
+      setError(err.message)
+      setStatus('error')
+    }
+  }
+
+  if (status === 'sent') return <div className="form-success"><Check size={18} /> Votre demande de devis a bien été envoyée. Notre équipe commerciale vous répond sous 24 heures.</div>
+
+  return <form className="quote-form" onSubmit={submit}>
+    <label>NOMS *<input value={form.noms} onChange={set('noms')} placeholder="Prénom Nom" required /></label>
+    <label>E-MAIL *<input type="email" value={form.email} onChange={set('email')} placeholder="email@societe.com" required /></label>
+    <label>SOCIÉTÉ *<input value={form.societe} onChange={set('societe')} placeholder="Votre entreprise" required /></label>
+    <label>TÉLÉPHONE *<input value={form.telephone} onChange={set('telephone')} placeholder="+228 00 00 00 00" required /></label>
+    <fieldset>
+      <legend>PRODUIT SOUHAITÉ *</legend>
+      <label><input type="radio" name="PRODUIT" value="BUTANE" checked={form.produit === 'BUTANE'} onChange={set('produit')} required /> BUTANE</label>
+      <label><input type="radio" name="PRODUIT" value="PROPANE" checked={form.produit === 'PROPANE'} onChange={set('produit')} /> PROPANE</label>
+      <label><input type="radio" name="PRODUIT" value="LES DEUX" checked={form.produit === 'LES DEUX'} onChange={set('produit')} /> LES DEUX</label>
+    </fieldset>
+    <label>VOLUME ESTIMÉ *<select value={form.volume} onChange={set('volume')} required><option value="">Sélectionner</option><option>Moins de 10 m³</option><option>10-50 m³</option><option>50-200 m³</option><option>Plus de 200 m³</option></select></label>
+    <label>FRÉQUENCE *<select value={form.frequence} onChange={set('frequence')} required><option value="">Sélectionner</option><option>Hebdomadaire</option><option>Bimensuelle</option><option>Mensuelle</option><option>Trimestrielle</option><option>Ponctuelle</option></select></label>
+    <label>ZONE DE LIVRAISON *<select value={form.zone} onChange={set('zone')} required><option>Grand Lomé</option><option>Région Maritime</option><option>Intérieur du Togo</option><option>Export sous région</option></select></label>
+    <label>MESSAGE COMPLÉMENTAIRE *<textarea value={form.message} onChange={set('message')} placeholder="Précisez vos besoins spécifiques, délais, contraintes logistiques ..." required /></label>
+    {status === 'error' ? <p className="form-error-msg">{error}</p> : null}
+    <button className="button button-primary" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Envoi…' : 'Envoyer ma demande de devis'} <ArrowUpRight size={17} /></button>
+  </form>
+}
 const faqs = [['Comment commander du propane ou du butane chez PLS ?', 'Remplissez notre formulaire de devis en ligne ou appelez directement notre équipe commerciale. Précisez le produit souhaité (propane ou butane), le volume estimé et la fréquence de livraison. Nous vous proposons une offre dans les 24 heures.'], ['Quels sont les volumes minimaux de commande ?', '[Insérer ici les volumes minimaux pour le propane et le butane selon vos conditions commerciales.]'], ['Livrez-vous en dehors de Lomé ?', "Oui, PLS dessert l'ensemble du territoire togolais (Région Maritime, Plateaux, Centrale, Kara, Savanes) et peut exporter vers les pays voisins (Ghana, Bénin, Burkina Faso) dans le cadre d'accords contractuels."], ['Comment est garantie la qualité des produits ?', "Tous nos produits font l'objet de contrôles qualité systématiques à la réception et avant chaque livraison. Nos installations sont certifiées selon les normes API 2510 et EN 13645."], ["Proposez-vous des contrats d'approvisionnement à long terme ?", 'Oui, PLS propose des contrats d’approvisionnement sur 6 mois, 1 an ou 3 ans avec des tarifs préférentiels pour les volumes engagés. Contactez notre équipe commerciale pour une proposition personnalisée.'], ['PLS est-elle affiliée à PGS ?', "Oui, Power & Liquids Storage (PLS) est la filiale GPL de Power & Gas Storage SA (PGS). Cette appartenance au groupe nous permet de bénéficier d'une infrastructure industrielle de premier plan et d'une expertise solide dans le secteur énergétique régional."], ['Quelles certifications possède le dépôt PLS ?', '[Insérer ici vos certifications réelles : normes API, EN 13645, directive ATEX, PPR validé par les autorités togolaises, etc.]'], ['Comment contacter votre service commercial ?', 'Par email à commercial@pls.tg, par téléphone au [numéro] ou via WhatsApp au [numéro]. Nos horaires : Lundi–Samedi de 7h à 19h. Astreinte urgences disponible 24h/24.']]
 function FAQ() { const [open, setOpen] = useState(0); return <div className="faq">{faqs.map(([question, answer], index) => <div className={open === index ? 'faq-item open' : 'faq-item'} key={question}><button onClick={() => setOpen(open === index ? -1 : index)}><span>{question}</span><ChevronDown size={16} /></button><p>{answer}</p></div>)}</div> }
-function HomePage() { return <><section className="hero"><div className="hero-image" /><div className="hero-overlay" /><div className="hero-content container"><p className="eyebrow light"><span /> Dépôt GPL certifié — Lomé, Togo</p><h1>Stockage du butane<br /><em>à votre mesure.</em></h1><p className="hero-copy">PLS stocke du butane pour les industriels, les distributeurs GPL et les acteurs commerciaux du Togo et de la sous-région.</p><div className="hero-actions"><a className="button button-primary" href="#/contact">Demander un devis <ArrowUpRight size={17} /></a><a className="text-link light-link" href="#/a-propos">Découvrir PLS <ArrowDownRight size={17} /></a></div></div><div className="hero-side-note">01 <span /> Infrastructure & expertise</div></section><Facts /><section className="preview section container"><div className="section-intro"><div><p className="eyebrow"><span /> Nos services</p><h2>Une énergie essentielle,<br /><em>disponible.</em></h2></div><a className="text-link" href="#/services">Voir tous nos services <ArrowUpRight size={16} /></a></div><ProductCard /></section><section className="preview preview-dark section"><div className="preview-dark-img" style={{ backgroundImage: bg(IMG.refinery, 1900) }} /><div className="container preview-row"><div><p className="eyebrow light"><span /> À propos de PLS</p><h2>Votre fournisseur GPL<br /><em>de confiance.</em></h2></div><div><p>PLS est la filiale GPL de Power & Gas Storage SA (PGS), bénéficiant de ses infrastructures et de son expertise industrielle.</p><a className="button button-primary" href="#/a-propos">En savoir plus sur PLS <ArrowUpRight size={17} /></a></div></div></section><section className="preview section container"><div className="section-intro"><div><p className="eyebrow"><span /> Restés informés</p><h2>Actualités<br /><em>PLS.</em></h2></div><a className="text-link" href="#/actualites">Toutes les actualités <ArrowUpRight size={16} /></a></div><NewsGrid items={news.slice(0, 3)} /></section><section className="partner-preview section container"><div className="section-intro"><div><p className="eyebrow"><span /> Ils nous ont fait confiance</p><h2>Nos clients &<br /><em>partenaires.</em></h2></div></div><div className="source-images"><img src="https://pls.servicesitgroupe.com/wp-content/uploads/2026/06/sodigaz.png" alt="Sodigaz" /><img src="https://pls.servicesitgroupe.com/wp-content/uploads/2026/06/total.jpeg" alt="Total" /><img src="https://pls.servicesitgroupe.com/wp-content/uploads/2026/06/Capture.png" alt="Partenaire PLS" /></div></section></> }
+function HomePage() {
+  const [latestNews, setLatestNews] = useState(null)
+  useEffect(() => { api.listArticles().then((all) => setLatestNews(all.slice(0, 3))).catch(() => setLatestNews([])) }, [])
+
+  return <>
+    <section className="hero"><div className="hero-image" /><div className="hero-overlay" /><div className="hero-content container"><p className="eyebrow light"><span /> Dépôt GPL certifié — Lomé, Togo</p><h1>Stockage du butane<br /><em>à votre mesure.</em></h1><p className="hero-copy">PLS stocke du butane pour les industriels, les distributeurs GPL et les acteurs commerciaux du Togo et de la sous-région.</p><div className="hero-actions"><a className="button button-primary" href="#/contact">Demander un devis <ArrowUpRight size={17} /></a><a className="text-link light-link" href="#/a-propos">Découvrir PLS <ArrowDownRight size={17} /></a></div></div><div className="hero-side-note">01 <span /> Infrastructure & expertise</div></section>
+    <Facts />
+    <section className="preview section container"><div className="section-intro"><div><p className="eyebrow"><span /> Nos services</p><h2>Une énergie essentielle,<br /><em>disponible.</em></h2></div><a className="text-link" href="#/services">Voir tous nos services <ArrowUpRight size={16} /></a></div><ProductCard /></section>
+    <section className="preview preview-dark section"><div className="preview-dark-img" style={{ backgroundImage: bg(IMG.refinery, 1900) }} /><div className="container preview-row"><div><p className="eyebrow light"><span /> À propos de PLS</p><h2>Votre fournisseur GPL<br /><em>de confiance.</em></h2></div><div><p>PLS est la filiale GPL de Power & Gas Storage SA (PGS), bénéficiant de ses infrastructures et de son expertise industrielle.</p><a className="button button-primary" href="#/a-propos">En savoir plus sur PLS <ArrowUpRight size={17} /></a></div></div></section>
+    <section className="preview section container">
+      <div className="section-intro"><div><p className="eyebrow"><span /> Restés informés</p><h2>Actualités<br /><em>PLS.</em></h2></div><a className="text-link" href="#/actualites">Toutes les actualités <ArrowUpRight size={16} /></a></div>
+      {!latestNews ? <p className="api-loading">Chargement des actualités…</p> : latestNews.length === 0 ? null : <NewsGrid items={latestNews} />}
+    </section>
+    <section className="partner-preview section container"><div className="section-intro"><div><p className="eyebrow"><span /> Ils nous ont fait confiance</p><h2>Nos clients &<br /><em>partenaires.</em></h2></div></div><div className="source-images"><img src="https://pls.servicesitgroupe.com/wp-content/uploads/2026/06/sodigaz.png" alt="Sodigaz" /><img src="https://pls.servicesitgroupe.com/wp-content/uploads/2026/06/total.jpeg" alt="Total" /><img src="https://pls.servicesitgroupe.com/wp-content/uploads/2026/06/Capture.png" alt="Partenaire PLS" /></div></section>
+  </>
+}
 function AboutPage() { return <><PageIntro eyebrow="Power & Liquids Storage" image={IMG.refinery} title={<>À propos de <em>PLS.</em></>}>Histoire · Mission · Équipe · Infrastructure</PageIntro><MediaBand image={IMG.seaDepot} caption="Le dépôt de stockage PLS — Lomé, Togo" /><section className="section container about-page"><div className="about-grid"><div><p className="eyebrow"><span /> Notre parcours</p><h2>Notre<br /><em>histoire.</em></h2><div className="timeline"><p><strong>Création</strong>Création de Power & Liquids Storage, filiale GPL de PGS, pour répondre aux besoins du marché togolais en gaz liquéfié.</p><p><strong>Mise en service</strong>Inauguration du dépôt de stockage homologué, équipé des systèmes de surveillance HSE de pointe.</p><p><strong>Expansion</strong>Développement des corridors de distribution vers l'intérieur du Togo et premiers contrats d'export sous-région.</p><p><strong>Aujourd'hui</strong>PLS consolide sa position de fournisseur GPL incontournable sur le marché togolais et régional.</p></div></div><div><p className="eyebrow"><span /> Notre ADN</p><h2>Mission · Vision ·<br /><em>Valeurs.</em></h2><div className="mvv-list"><div><strong>Notre Mission</strong>Garantir un approvisionnement en GPL fiable, sécurisé et compétitif pour les marchés locaux et régionaux, dans le respect des normes HSE les plus strictes.</div><div><strong>Notre Vision</strong>Devenir le premier fournisseur GPL intégré de l'Afrique de l'Ouest, reconnu pour la fiabilité de ses livraisons et la qualité de ses produits.</div><div><strong>Nos Valeurs</strong>Sécurité absolue · Fiabilité · Réactivité commerciale · Respect des engagements · Transparence tarifaire.</div></div></div></div></section></> }
 function ServicesPage() { return <><PageIntro eyebrow="Stockage & distribution GPL" image={IMG.cylinderRows} title={<>Nos services <em>GPL.</em></>}>Butane · Sécurité HSE · Distribution Togo & sous-région · Commande</PageIntro><MediaBand image={IMG.cylindersChained} caption="Stockage conforme aux normes API 2510 & EN 13645" /><section className="section container"><ProductCard /><div className="comparison"><h2>Butane ?</h2><table><thead><tr><th>Caractéristique</th><th>Butane C<sub>4</sub>H<sub>10</sub></th></tr></thead><tbody><tr><td>Formule chimique</td><td>C<sub>4</sub>H<sub>10</sub></td></tr><tr><td>Évaporation par temps froid</td><td>Moins bon sous 0°C</td></tr><tr><td>Pression de vapeur</td><td>Plus basse</td></tr><tr><td>Usage principal</td><td>Domestique / petits commerces</td></tr><tr><td>Prix relatif</td><td>Plus économique</td></tr></tbody></table><a className="button button-dark" href="#/contact">Je ne sais pas lequel choisir - contactez nous <ArrowUpRight size={16} /></a></div></section><section className="order section"><div className="container"><div className="details-heading"><div><p className="eyebrow light"><span /> Simple et rapide</p><h2>Comment commander<br /><em>chez PLS ?</em></h2></div></div><OrderProcess /></div></section><section className="details section"><div className="container"><div className="details-heading"><div><p className="eyebrow"><span /> Sécurité</p><h2>Sécurité &<br /><em>normes HSE.</em></h2></div><p>Chez PLS, la sécurité est notre culture d’entreprise. Chaque membre de notre équipe est formé, responsabilisé et équipé pour prévenir tout incident.</p></div><div className="detail-grid"><div className="detail-panel"><h3>Objectif : zéro accident · zéro fuite · zéro incident environnemental</h3><div className="norm-list"><div><strong>Normes API 2510 & EN 13645</strong><span>Stockage GPL international</span></div><div><strong>Directive ATEX</strong><span>Zones explosibles</span></div><div><strong>PPR Validé — Autorités Togolaises</strong><span>Plan de Prévention des Risques</span></div></div></div><div className="safety-list"><div><strong>Capteurs de gaz</strong><span>Détecteurs de fuite aux points stratégiques. Alerte automatique si dépassement des seuils.</span></div><div><strong>Surveillance vidéo 24h/24</strong><span>CCTV couvrant l’intégralité du site. Enregistrement continu, accès sécurisé à distance.</span></div><div><strong>Contrôle de pression</strong><span>Manomètres et capteurs sur chaque cuve. Alerte automatique en cas d’anomalie.</span></div><div><strong>Plan d’urgence</strong><span>Détection → Confinement → Intervention → Rapport. 4 étapes claires, personnel formé.</span></div></div></div></div></section><section className="logistics section container"><div className="details-heading"><div><p className="eyebrow"><span /> Logistique</p><h2>Distribution &<br /><em>zones.</em></h2></div><p>PLS assure le stockage du butane sur l’ensemble du territoire togolais et peut approvisionner les marchés de la sous-région.</p></div><div className="zone-list">{zones.map((zone) => <div key={zone}><span>⌖</span><strong>{zone.split(' — ')[0]}</strong><small>{zone.split(' — ').slice(1).join(' — ')}</small></div>)}</div></section></> }
 function TenderPage() { const conditions = ['Être une entreprise légalement constituée au Togo (RCCM valide)', 'Disposer d’une autorisation de transport de matières dangereuses (classe 2 — GPL)', 'Justifier d’une expérience d’au moins 2 ans dans le transport de gaz liquéfié', 'Fournir une attestation fiscale et sociale en règle', 'Présenter les certificats d’homologation des camions-citernes', 'Disposer d’une assurance responsabilité civile professionnelle valide']; const documents = ['Copie du registre de commerce (RCCM)', 'Attestation fiscale en cours de validité', 'Attestation de régularité sociale (CNSS)', 'Autorisation de transport de matières dangereuses', 'Certificats d’homologation des véhicules', 'Références de prestations similaires (attestations de bonne exécution)', 'CV des chauffeurs avec copies des certifications ADR', 'Offre technique détaillée (logistique, planning, moyens)', 'Offre financière (devis détaillé en FCFA HT)']; return <><PageIntro eyebrow="Appel d’offres · AO-PLS-2025-001" image={IMG.cageTanks} title={<>Voir le <em>dossier.</em></>}>Transport de propane et butane — Dépôt PLS Lomé</PageIntro><section className="section container tender-page"><div className="tender-meta"><span>Référence : AO-PLS-2025-001</span><strong>En cours</strong><span>Date de publication : [Date de publication]</span><span>Date limite de dépôt : [Date limite] à 17h00</span><span>Résultats attendus : [Date des résultats]</span></div><div className="tender-section"><h2>1. Description du besoin</h2><p>Power & Liquids Storage (PLS) lance un appel d’offres ouvert pour le <strong>transport routier de GPL (propane et butane)</strong> au départ de son dépôt de stockage situé à Lomé, Togo.</p><p>Les prestations concernent la livraison de gaz liquéfié vers les clients industriels, commerciaux et les distributeurs sur l’ensemble du territoire togolais et dans la sous-région ouest-africaine.</p><p>Le contrat est prévu pour une durée de <strong>12 mois renouvelables</strong>, à compter de la date de notification du marché.</p></div><div className="tender-section"><h2>2. Conditions de participation</h2><ul>{conditions.map((item) => <li key={item}>{item}</li>)}</ul></div><div className="tender-section"><h2>3. Documents à fournir</h2><ul>{documents.map((item) => <li key={item}>{item}</li>)}</ul></div><div className="tender-section"><h2>4. Critères d’évaluation</h2><div className="evaluation"><p>Offre financière (prix) <strong>40%</strong></p><p>Expérience et références <strong>30%</strong></p><p>Qualité technique de l’offre <strong>20%</strong></p><p>Délais d’intervention <strong>10%</strong></p></div></div><div className="tender-submit"><strong>Déposer votre offre</strong><span>Envoyez tous les documents requis en format PDF à appelsoffres@pls.tg avant la date limite.<br />Objet du mail : AO-PLS-2025-001 — [Nom de votre société]</span><a className="button button-primary" href="mailto:appelsoffres@pls.tg?subject=AO-PLS-2025-001 — Soumission">Envoyer mon offre <ArrowUpRight size={16} /></a></div></section></> }
@@ -300,7 +312,7 @@ function CareerPage() {
         <div className="career-links">
           <a className="career-link-card" href="#/carriere/offres">
             <div className="career-link-icon"><Briefcase size={22} /></div>
-            <div><strong>Offres d’emploi</strong><span>Consultez les {jobs.length} postes actuellement ouverts au dépôt PLS de Lomé.</span></div>
+            <div><strong>Offres d’emploi</strong><span>Consultez les postes actuellement ouverts au dépôt PLS de Lomé.</span></div>
             <ArrowUpRight size={18} />
           </a>
           <a className="career-link-card" href="#/carriere/candidature-spontanee">
@@ -314,44 +326,99 @@ function CareerPage() {
   </>
 }
 function JobApplyForm({ job }) {
-  return <form className="quote-form apply-form" action="mailto:rh@pls.tg" method="post" encType="text/plain">
-    <input type="hidden" name="POSTE" value={job.title} />
-    <label>NOM COMPLET *<input name="NOM" placeholder="Prénom Nom" required /></label>
-    <label>E-MAIL *<input type="email" name="EMAIL" placeholder="email@exemple.com" required /></label>
-    <label>TÉLÉPHONE *<input name="TELEPHONE" placeholder="+228 00 00 00 00" required /></label>
-    <label>DISPONIBILITÉ *<select name="DISPONIBILITE" required><option value="">Sélectionner</option><option>Immédiate</option><option>Sous 1 mois</option><option>Sous 3 mois</option></select></label>
-    <label>LETTRE DE MOTIVATION *<textarea name="MESSAGE" placeholder="Présentez votre parcours et votre motivation pour ce poste ..." required /></label>
-    <p className="apply-note">Un brouillon d’email pré-rempli s’ouvre dans votre messagerie avec ces informations : joignez-y votre CV avant de l’envoyer à rh@pls.tg.</p>
-    <button className="button button-primary" type="submit">Envoyer ma candidature <ArrowUpRight size={17} /></button>
+  const [form, setForm] = useState({ nom: '', email: '', telephone: '', disponibilite: '', message: '' })
+  const [status, setStatus] = useState('idle')
+  const [error, setError] = useState('')
+
+  function set(field) { return (e) => setForm({ ...form, [field]: e.target.value }) }
+
+  async function submit(e) {
+    e.preventDefault()
+    setStatus('sending')
+    try {
+      await api.submit({
+        kind: 'candidature_offre', name: form.nom, email: form.email, phone: form.telephone, message: form.message,
+        extra: { poste: job.title, disponibilite: form.disponibilite },
+      })
+      setStatus('sent')
+    } catch (err) {
+      setError(err.message)
+      setStatus('error')
+    }
+  }
+
+  if (status === 'sent') return <div className="form-success"><Check size={18} /> Candidature envoyée pour « {job.title} ». Notre équipe RH vous recontacte prochainement.</div>
+
+  return <form className="quote-form apply-form" onSubmit={submit}>
+    <label>NOM COMPLET *<input value={form.nom} onChange={set('nom')} placeholder="Prénom Nom" required /></label>
+    <label>E-MAIL *<input type="email" value={form.email} onChange={set('email')} placeholder="email@exemple.com" required /></label>
+    <label>TÉLÉPHONE *<input value={form.telephone} onChange={set('telephone')} placeholder="+228 00 00 00 00" required /></label>
+    <label>DISPONIBILITÉ *<select value={form.disponibilite} onChange={set('disponibilite')} required><option value="">Sélectionner</option><option>Immédiate</option><option>Sous 1 mois</option><option>Sous 3 mois</option></select></label>
+    <label>LETTRE DE MOTIVATION *<textarea value={form.message} onChange={set('message')} placeholder="Présentez votre parcours et votre motivation pour ce poste ..." required /></label>
+    <p className="apply-note">Votre CV n’est pas joint ici : notre équipe RH vous recontactera par email pour vous le demander.</p>
+    {status === 'error' ? <p className="form-error-msg">{error}</p> : null}
+    <button className="button button-primary" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Envoi…' : 'Envoyer ma candidature'} <ArrowUpRight size={17} /></button>
   </form>
 }
 function SpontaneousForm() {
-  return <form className="quote-form" action="mailto:rh@pls.tg" method="post" encType="text/plain">
-    <label>NOM COMPLET *<input name="NOM" placeholder="Prénom Nom" required /></label>
-    <label>E-MAIL *<input type="email" name="EMAIL" placeholder="email@exemple.com" required /></label>
-    <label>TÉLÉPHONE *<input name="TELEPHONE" placeholder="+228 00 00 00 00" required /></label>
-    <label>DOMAINE SOUHAITÉ *<select name="DOMAINE" required><option value="">Sélectionner</option><option>Opérations / Dépôt GPL</option><option>HSE / Sécurité industrielle</option><option>Transport / Logistique</option><option>Commercial / Clientèle</option><option>Administratif / Comptabilité</option><option>Technique / Ingénierie</option></select></label>
-    <label>LETTRE DE MOTIVATION *<textarea name="MESSAGE" placeholder="Présentez votre profil et le type de poste que vous recherchez ..." required /></label>
-    <p className="apply-note">Un brouillon d’email pré-rempli s’ouvre dans votre messagerie avec ces informations : joignez-y votre CV avant de l’envoyer à rh@pls.tg.</p>
-    <button className="button button-primary" type="submit">Envoyer ma candidature <ArrowUpRight size={17} /></button>
+  const [form, setForm] = useState({ nom: '', email: '', telephone: '', domaine: '', message: '' })
+  const [status, setStatus] = useState('idle')
+  const [error, setError] = useState('')
+
+  function set(field) { return (e) => setForm({ ...form, [field]: e.target.value }) }
+
+  async function submit(e) {
+    e.preventDefault()
+    setStatus('sending')
+    try {
+      await api.submit({
+        kind: 'candidature_spontanee', name: form.nom, email: form.email, phone: form.telephone, message: form.message,
+        extra: { domaine: form.domaine },
+      })
+      setStatus('sent')
+    } catch (err) {
+      setError(err.message)
+      setStatus('error')
+    }
+  }
+
+  if (status === 'sent') return <div className="form-success"><Check size={18} /> Candidature spontanée envoyée. Nous la conservons pour nos prochaines ouvertures de poste.</div>
+
+  return <form className="quote-form" onSubmit={submit}>
+    <label>NOM COMPLET *<input value={form.nom} onChange={set('nom')} placeholder="Prénom Nom" required /></label>
+    <label>E-MAIL *<input type="email" value={form.email} onChange={set('email')} placeholder="email@exemple.com" required /></label>
+    <label>TÉLÉPHONE *<input value={form.telephone} onChange={set('telephone')} placeholder="+228 00 00 00 00" required /></label>
+    <label>DOMAINE SOUHAITÉ *<select value={form.domaine} onChange={set('domaine')} required><option value="">Sélectionner</option><option>Opérations / Dépôt GPL</option><option>HSE / Sécurité industrielle</option><option>Transport / Logistique</option><option>Commercial / Clientèle</option><option>Administratif / Comptabilité</option><option>Technique / Ingénierie</option></select></label>
+    <label>LETTRE DE MOTIVATION *<textarea value={form.message} onChange={set('message')} placeholder="Présentez votre profil et le type de poste que vous recherchez ..." required /></label>
+    <p className="apply-note">Votre CV n’est pas joint ici : notre équipe RH vous recontactera par email pour vous le demander.</p>
+    {status === 'error' ? <p className="form-error-msg">{error}</p> : null}
+    <button className="button button-primary" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Envoi…' : 'Envoyer ma candidature'} <ArrowUpRight size={17} /></button>
   </form>
 }
 function JobsPage() {
+  const [jobs, setJobs] = useState(null)
+  const [error, setError] = useState('')
   const [applyJob, setApplyJob] = useState(null)
+
+  useEffect(() => { api.listJobs().then(setJobs).catch((err) => setError(err.message)) }, [])
+
   return <>
-    <PageIntro eyebrow="Carrière · Offres d’emploi" image={IMG.fieldWorker} title={<>Nos offres <em>d’emploi.</em></>}>{jobs.length} postes ouverts au dépôt PLS — remplissez le formulaire pour postuler</PageIntro>
+    <PageIntro eyebrow="Carrière · Offres d’emploi" image={IMG.fieldWorker} title={<>Nos offres <em>d’emploi.</em></>}>{jobs ? `${jobs.length} poste${jobs.length > 1 ? 's' : ''} ouvert${jobs.length > 1 ? 's' : ''} au dépôt PLS` : 'Postes ouverts au dépôt PLS'} — remplissez le formulaire pour postuler</PageIntro>
     <section className="section container">
-      <div className="job-list">
-        {jobs.map((j) => <div className="job-card" key={j.title}>
-          <div className="job-icon"><Briefcase size={20} /></div>
-          <div className="job-main">
-            <h3 className="job-title">{j.title}</h3>
-            <div className="job-meta"><span>{j.type}</span><span>{j.location}</span></div>
-            <p className="job-desc">{j.desc}</p>
-          </div>
-          <button className="button button-primary btn-sm" type="button" onClick={() => setApplyJob(j)}>Postuler <ArrowUpRight size={14} /></button>
-        </div>)}
-      </div>
+      {error ? <p className="api-error">{error}</p>
+        : !jobs ? <p className="api-loading">Chargement des offres…</p>
+          : jobs.length === 0 ? <p className="api-loading">Aucune offre ouverte pour l’instant.</p>
+            : <div className="job-list">
+              {jobs.map((j) => <div className="job-card" key={j.id}>
+                <div className="job-icon"><Briefcase size={20} /></div>
+                <div className="job-main">
+                  <h3 className="job-title">{j.title}</h3>
+                  <div className="job-meta"><span>{j.job_type}</span><span>{j.location}</span></div>
+                  <p className="job-desc">{j.description}</p>
+                </div>
+                <button className="button button-primary btn-sm" type="button" onClick={() => setApplyJob(j)}>Postuler <ArrowUpRight size={14} /></button>
+              </div>)}
+            </div>}
       <p className="tender-contact">Une question sur nos recrutements ? <a href="mailto:rh@pls.tg">rh@pls.tg</a></p>
     </section>
 
@@ -360,7 +427,7 @@ function JobsPage() {
         <button className="bp-modal-close" onClick={() => setApplyJob(null)} aria-label="Fermer"><X size={18} /></button>
         <p className="eyebrow"><span /> Postuler</p>
         <h3>{applyJob.title}</h3>
-        <p className="apply-modal-sub">{applyJob.type} · {applyJob.location}</p>
+        <p className="apply-modal-sub">{applyJob.job_type} · {applyJob.location}</p>
         <JobApplyForm job={applyJob} />
       </div>
     </div> : null}
