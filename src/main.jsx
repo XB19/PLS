@@ -1,8 +1,9 @@
 import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowDownRight, ArrowUpRight, Briefcase, Check, ChevronDown, Construction, CreditCard, Lightbulb, Mail, MapPin, Menu, Phone, Send, X, ZoomIn } from 'lucide-react'
+import { ArrowDownRight, ArrowUpRight, Briefcase, Check, ChevronDown, ChevronLeft, ChevronRight, Construction, CreditCard, Lightbulb, Mail, MapPin, Menu, Phone, Send, X, ZoomIn } from 'lucide-react'
 import { api } from './api'
 import './styles.css'
+import { useBonPlan } from './bonplan.js'
 
 const facts = [
   { value: '1 200', unit: 'm³', label: 'Capacité de stockage\nbutane' },
@@ -217,9 +218,41 @@ function HomePage() {
 function AboutPage() { return <><PageIntro eyebrow="Power & Liquids Storage" image={IMG.refinery} title={<>À propos de <em>PLS.</em></>}>Histoire · Mission · Équipe · Infrastructure</PageIntro><MediaBand image={IMG.seaDepot} caption="Le dépôt de stockage PLS — Lomé, Togo" /><section className="section container about-page"><div className="about-grid"><div><p className="eyebrow"><span /> Notre parcours</p><h2>Notre<br /><em>histoire.</em></h2><div className="timeline"><p><strong>Création</strong>Création de Power & Liquids Storage, filiale GPL de PGS, pour répondre aux besoins du marché togolais en gaz liquéfié.</p><p><strong>Mise en service</strong>Inauguration du dépôt de stockage homologué, équipé des systèmes de surveillance HSE de pointe.</p><p><strong>Expansion</strong>Développement des corridors de distribution vers l'intérieur du Togo et premiers contrats d'export sous-région.</p><p><strong>Aujourd'hui</strong>PLS consolide sa position de fournisseur GPL incontournable sur le marché togolais et régional.</p></div></div><div><p className="eyebrow"><span /> Notre ADN</p><h2>Mission · Vision ·<br /><em>Valeurs.</em></h2><div className="mvv-list"><div><strong>Notre Mission</strong>Garantir un approvisionnement en GPL fiable, sécurisé et compétitif pour les marchés locaux et régionaux, dans le respect des normes HSE les plus strictes.</div><div><strong>Notre Vision</strong>Devenir le premier fournisseur GPL intégré de l'Afrique de l'Ouest, reconnu pour la fiabilité de ses livraisons et la qualité de ses produits.</div><div><strong>Nos Valeurs</strong>Sécurité absolue · Fiabilité · Réactivité commerciale · Respect des engagements · Transparence tarifaire.</div></div></div></div></section></> }
 function ServicesPage() { return <><PageIntro eyebrow="Stockage & distribution GPL" image={IMG.cylinderRows} title={<>Nos services <em>GPL.</em></>}>Butane · Sécurité HSE · Distribution Togo & sous-région · Commande</PageIntro><MediaBand image={IMG.cylindersChained} caption="Stockage conforme aux normes API 2510 & EN 13645" /><section className="section container"><ProductCard /><div className="comparison"><h2>Butane ?</h2><table><thead><tr><th>Caractéristique</th><th>Butane C<sub>4</sub>H<sub>10</sub></th></tr></thead><tbody><tr><td>Formule chimique</td><td>C<sub>4</sub>H<sub>10</sub></td></tr><tr><td>Évaporation par temps froid</td><td>Moins bon sous 0°C</td></tr><tr><td>Pression de vapeur</td><td>Plus basse</td></tr><tr><td>Usage principal</td><td>Domestique / petits commerces</td></tr><tr><td>Prix relatif</td><td>Plus économique</td></tr></tbody></table><a className="button button-dark" href="#/contact">Je ne sais pas lequel choisir - contactez nous <ArrowUpRight size={16} /></a></div></section><section className="order section"><div className="container"><div className="details-heading"><div><p className="eyebrow light"><span /> Simple et rapide</p><h2>Comment commander<br /><em>chez PLS ?</em></h2></div></div><OrderProcess /></div></section><section className="details section"><div className="container"><div className="details-heading"><div><p className="eyebrow"><span /> Sécurité</p><h2>Sécurité &<br /><em>normes HSE.</em></h2></div><p>Chez PLS, la sécurité est notre culture d’entreprise. Chaque membre de notre équipe est formé, responsabilisé et équipé pour prévenir tout incident.</p></div><div className="detail-grid"><div className="detail-panel"><h3>Objectif : zéro accident · zéro fuite · zéro incident environnemental</h3><div className="norm-list"><div><strong>Normes API 2510 & EN 13645</strong><span>Stockage GPL international</span></div><div><strong>Directive ATEX</strong><span>Zones explosibles</span></div><div><strong>PPR Validé — Autorités Togolaises</strong><span>Plan de Prévention des Risques</span></div></div></div><div className="safety-list"><div><strong>Capteurs de gaz</strong><span>Détecteurs de fuite aux points stratégiques. Alerte automatique si dépassement des seuils.</span></div><div><strong>Surveillance vidéo 24h/24</strong><span>CCTV couvrant l’intégralité du site. Enregistrement continu, accès sécurisé à distance.</span></div><div><strong>Contrôle de pression</strong><span>Manomètres et capteurs sur chaque cuve. Alerte automatique en cas d’anomalie.</span></div><div><strong>Plan d’urgence</strong><span>Détection → Confinement → Intervention → Rapport. 4 étapes claires, personnel formé.</span></div></div></div></div></section><section className="logistics section container"><div className="details-heading"><div><p className="eyebrow"><span /> Logistique</p><h2>Distribution &<br /><em>zones.</em></h2></div><p>PLS assure le stockage du butane sur l’ensemble du territoire togolais et peut approvisionner les marchés de la sous-région.</p></div><div className="zone-list">{zones.map((zone) => <div key={zone}><span>⌖</span><strong>{zone.split(' — ')[0]}</strong><small>{zone.split(' — ').slice(1).join(' — ')}</small></div>)}</div></section></> }
 function TenderPage() { const conditions = ['Être une entreprise légalement constituée au Togo (RCCM valide)', 'Disposer d’une autorisation de transport de matières dangereuses (classe 2 — GPL)', 'Justifier d’une expérience d’au moins 2 ans dans le transport de gaz liquéfié', 'Fournir une attestation fiscale et sociale en règle', 'Présenter les certificats d’homologation des camions-citernes', 'Disposer d’une assurance responsabilité civile professionnelle valide']; const documents = ['Copie du registre de commerce (RCCM)', 'Attestation fiscale en cours de validité', 'Attestation de régularité sociale (CNSS)', 'Autorisation de transport de matières dangereuses', 'Certificats d’homologation des véhicules', 'Références de prestations similaires (attestations de bonne exécution)', 'CV des chauffeurs avec copies des certifications ADR', 'Offre technique détaillée (logistique, planning, moyens)', 'Offre financière (devis détaillé en FCFA HT)']; return <><PageIntro eyebrow="Appel d’offres · AO-PLS-2025-001" image={IMG.cageTanks} title={<>Voir le <em>dossier.</em></>}>Transport de propane et butane — Dépôt PLS Lomé</PageIntro><section className="section container tender-page"><div className="tender-meta"><span>Référence : AO-PLS-2025-001</span><strong>En cours</strong><span>Date de publication : [Date de publication]</span><span>Date limite de dépôt : [Date limite] à 17h00</span><span>Résultats attendus : [Date des résultats]</span></div><div className="tender-section"><h2>1. Description du besoin</h2><p>Power & Liquids Storage (PLS) lance un appel d’offres ouvert pour le <strong>transport routier de GPL (propane et butane)</strong> au départ de son dépôt de stockage situé à Lomé, Togo.</p><p>Les prestations concernent la livraison de gaz liquéfié vers les clients industriels, commerciaux et les distributeurs sur l’ensemble du territoire togolais et dans la sous-région ouest-africaine.</p><p>Le contrat est prévu pour une durée de <strong>12 mois renouvelables</strong>, à compter de la date de notification du marché.</p></div><div className="tender-section"><h2>2. Conditions de participation</h2><ul>{conditions.map((item) => <li key={item}>{item}</li>)}</ul></div><div className="tender-section"><h2>3. Documents à fournir</h2><ul>{documents.map((item) => <li key={item}>{item}</li>)}</ul></div><div className="tender-section"><h2>4. Critères d’évaluation</h2><div className="evaluation"><p>Offre financière (prix) <strong>40%</strong></p><p>Expérience et références <strong>30%</strong></p><p>Qualité technique de l’offre <strong>20%</strong></p><p>Délais d’intervention <strong>10%</strong></p></div></div><div className="tender-submit"><strong>Déposer votre offre</strong><span>Envoyez tous les documents requis en format PDF à appelsoffres@pls.tg avant la date limite.<br />Objet du mail : AO-PLS-2025-001 — [Nom de votre société]</span><a className="button button-primary" href="mailto:appelsoffres@pls.tg?subject=AO-PLS-2025-001 — Soumission">Envoyer mon offre <ArrowUpRight size={16} /></a></div></section></> }
+// Contenu local, affiché tant que l'API Bon Plan du groupe n'est pas configurée ou ne répond pas.
+const LOCAL_BON_PLAN = {
+  posters: zencardOffers.map((o) => ({ id: o.image, title: o.title, image: o.image, badge: 'ZenCard' })),
+  cards: [{
+    id: 'excel-rh',
+    title: 'Formation Gratuite : Maîtrisez Excel pour les RH',
+    text: 'Le groupe vous offre un accès gratuit à sa formation en ligne « Excel pour les professionnels RH » pour tout abonnement…',
+    badge: 'Bon Plan',
+    url: 'https://kapiconsult.tg/articles/formation-gratuite-maitrisez-excel-pour-les-rh-69b2408f8940d',
+  }],
+}
+
+/** Ferme sur Échap, flèches gauche/droite, et bloque le défilement tant que la fenêtre est ouverte. */
+function useModalKeys(open, onClose, onMove) {
+  useEffect(() => {
+    if (!open) return undefined
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose()
+      if (onMove && e.key === 'ArrowRight') onMove(1)
+      if (onMove && e.key === 'ArrowLeft') onMove(-1)
+    }
+    window.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = '' }
+  }, [open, onClose, onMove])
+}
+
 function BonPlanPage() {
-  const [active, setActive] = useState(null)
+  const [view, setView] = useState(null)
   const [zcOpen, setZcOpen] = useState(false)
+  const { posters, cards } = useBonPlan(LOCAL_BON_PLAN)
+  const active = view !== null ? posters[view] : null
+  const move = (step) => setView((i) => (i + step + posters.length) % posters.length)
+  useModalKeys(active, () => setView(null), move)
+  useModalKeys(zcOpen, () => setZcOpen(false))
 
   return <>
     <section className="bp-hero">
@@ -235,7 +268,7 @@ function BonPlanPage() {
           <button className="button button-primary" type="button" onClick={() => setZcOpen(true)}><CreditCard size={17} /> Recharger ma ZenCard</button>
         </div>
         <div className="bp-stats">
-          <div><strong>9</strong><span>Offres actives</span></div>
+          <div><strong>{posters.length + cards.length}</strong><span>Offres actives</span></div>
           <div className="bp-stat-sep" />
           <div><strong>ZenCard</strong><span>Votre carte avantages</span></div>
         </div>
@@ -250,8 +283,8 @@ function BonPlanPage() {
         </div>
 
         <div className="bp-grid">
-          {zencardOffers.map((o) => <div className="bp-card" key={o.title} onClick={() => setActive(o)}>
-            <span className="bp-badge">ZenCard</span>
+          {posters.map((o, i) => <div className="bp-card" key={o.id} onClick={() => setView(i)}>
+            <span className="bp-badge">{o.badge || 'ZenCard'}</span>
             <div className="bp-img" style={{ backgroundImage: bg(o.image, 700) }} />
             <div className="bp-overlay"><ZoomIn size={15} /> Agrandir</div>
             <div className="bp-footer">
@@ -259,24 +292,28 @@ function BonPlanPage() {
               <ArrowUpRight size={15} />
             </div>
           </div>)}
+        </div>
 
-          <div className="bp-text-card">
+        <div className="bp-text-grid">
+          {cards.map((c) => <div className="bp-text-card" key={c.id}>
             <div className="bp-text-icon"><Lightbulb size={19} /></div>
-            <span className="bp-text-tag">Bon Plan</span>
-            <h3>Formation Gratuite : Maîtrisez Excel pour les RH</h3>
-            <p>Le groupe vous offre un accès gratuit à sa formation en ligne « Excel pour les professionnels RH » pour tout abonnement…</p>
-            <a className="bp-text-link" href="https://kapiconsult.tg/articles/formation-gratuite-maitrisez-excel-pour-les-rh-69b2408f8940d" target="_blank" rel="noopener noreferrer">Voir le détail <ArrowUpRight size={13} /></a>
-          </div>
+            <span className="bp-text-tag">{c.badge || 'Bon Plan'}</span>
+            <h3>{c.title}</h3>
+            {c.text ? <p>{c.text}</p> : null}
+            {c.url ? <a className="bp-text-link" href={c.url} target="_blank" rel="noopener noreferrer">Voir le détail <ArrowUpRight size={13} /></a> : null}
+          </div>)}
         </div>
       </div>
     </section>
 
-    {active ? <div className="bp-modal-bg" onClick={(e) => { if (e.target === e.currentTarget) setActive(null) }}>
+    {active ? <div className="bp-modal-bg" role="dialog" aria-modal="true" aria-label={active.title} onClick={(e) => { if (e.target === e.currentTarget) setView(null) }}>
+      {posters.length > 1 ? <button className="bp-lightbox-nav bp-lightbox-nav--prev" onClick={() => move(-1)} aria-label="Affiche précédente"><ChevronLeft size={26} /></button> : null}
       <div className="bp-lightbox">
-        <button className="bp-lightbox-close" onClick={() => setActive(null)} aria-label="Fermer"><X size={18} /></button>
+        <button className="bp-lightbox-close" onClick={() => setView(null)} aria-label="Fermer"><X size={18} /></button>
         <div className="bp-lightbox-img" style={{ backgroundImage: bg(active.image, 1200) }} />
-        <div className="bp-lightbox-caption">{active.title}</div>
+        <div className="bp-lightbox-caption">{active.title} · {view + 1}/{posters.length}</div>
       </div>
+      {posters.length > 1 ? <button className="bp-lightbox-nav bp-lightbox-nav--next" onClick={() => move(1)} aria-label="Affiche suivante"><ChevronRight size={26} /></button> : null}
     </div> : null}
 
     {zcOpen ? <div className="bp-modal-bg" onClick={(e) => { if (e.target === e.currentTarget) setZcOpen(false) }}>

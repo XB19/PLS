@@ -605,7 +605,9 @@ button { font: inherit; }
 
 /* Anniversary-style banner (group content, no company name) */
 /* Poster grid — mirrors kapiconsult.tg/bons-plans bp-grid */
-.bp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px; margin-bottom: 36px; }
+.bp-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+.bp-text-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 28px 0 36px; }
+.bp-text-grid:empty { display: none; }
 .bp-card { position: relative; border-radius: 18px; overflow: hidden; background: #fff; border: 1px solid var(--line); cursor: pointer; transition: transform .3s, box-shadow .3s, border-color .3s; }
 .bp-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(10, 12, 40, .16); border-color: var(--blue); }
 .bp-card:hover .bp-overlay { opacity: 1; }
@@ -633,6 +635,10 @@ button { font: inherit; }
 .bp-lightbox { position: relative; display: flex; flex-direction: column; align-items: center; max-width: 640px; width: 94%; }
 .bp-lightbox-close { position: absolute; top: -46px; right: 0; background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .28); color: #fff; width: 38px; height: 38px; border-radius: 50%; cursor: pointer; display: grid; place-items: center; backdrop-filter: blur(4px); }
 .bp-lightbox-img { width: 100%; aspect-ratio: 3 / 4; max-height: 76vh; background-color: var(--navy); background-size: contain; background-repeat: no-repeat; background-position: center; border-radius: 16px; box-shadow: 0 32px 100px rgba(0, 0, 0, .5); }
+.bp-lightbox-nav { position: fixed; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .28); background: rgba(255, 255, 255, .14); color: #fff; display: grid; place-items: center; cursor: pointer; backdrop-filter: blur(4px); transition: background .2s; z-index: 2; }
+.bp-lightbox-nav:hover { background: var(--blue); }
+.bp-lightbox-nav--prev { left: 20px; }
+.bp-lightbox-nav--next { right: 20px; }
 .bp-lightbox-caption { color: rgba(255, 255, 255, .88); margin-top: 16px; font-size: 13px; font-weight: 600; text-align: center; background: rgba(0, 0, 0, .35); padding: 8px 20px; border-radius: 999px; backdrop-filter: blur(4px); }
 
 /* ZenCard recharge modal */
@@ -783,6 +789,9 @@ button { font: inherit; }
   .bp-hero-actions { flex-direction: column; align-items: stretch; }
   .bp-hero-actions .button { justify-content: center; }
   .bp-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .bp-text-grid { grid-template-columns: 1fr; }
+  .bp-lightbox-nav--prev { left: 6px; }
+  .bp-lightbox-nav--next { right: 6px; }
   .contact-layout { grid-template-columns: 1fr; gap: 48px; }
   .contact-details { grid-template-columns: 1fr; }
   .contact-details strong, .contact-details a { margin-bottom: 8px; }
@@ -800,5 +809,4 @@ button { font: inherit; }
   .career-details { margin-top: 45px; }
 }
 @media (max-width: 460px) {
-  .bp-grid { grid-template-columns: 1fr; }
 }
