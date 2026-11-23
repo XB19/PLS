@@ -606,6 +606,7 @@ button { font: inherit; }
 /* Anniversary-style banner (group content, no company name) */
 /* Poster grid — mirrors kapiconsult.tg/bons-plans bp-grid */
 .bp-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+@media (min-width: 981px) { .bp-grid.bp-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .bp-text-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 28px 0 36px; }
 .bp-text-grid:empty { display: none; }
 .bp-card { position: relative; border-radius: 18px; overflow: hidden; background: #fff; border: 1px solid var(--line); cursor: pointer; transition: transform .3s, box-shadow .3s, border-color .3s; }

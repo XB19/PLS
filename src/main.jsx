@@ -248,7 +248,10 @@ function useModalKeys(open, onClose, onMove) {
 function BonPlanPage() {
   const [view, setView] = useState(null)
   const [zcOpen, setZcOpen] = useState(false)
-  const { posters, cards } = useBonPlan(LOCAL_BON_PLAN)
+  // Layout set in the Bon Plan admin (texts: null = this site's own text).
+  const { posters, cards: allCards, page } = useBonPlan(LOCAL_BON_PLAN)
+  const cards = page.showCards ? allCards : []
+  const t = page.texts
   const active = view !== null ? posters[view] : null
   const move = (step) => setView((i) => (i + step + posters.length) % posters.length)
   useModalKeys(active, () => setView(null), move)
@@ -261,28 +264,28 @@ function BonPlanPage() {
       <div className="bp-hero-glow bp-hero-glow-a" />
       <div className="bp-hero-glow bp-hero-glow-b" />
       <div className="container">
-        <p className="eyebrow light"><span /> PLS</p>
-        <h1>Bons Plans <em>&</em> ZenCard</h1>
-        <p className="bp-hero-sub">Offres spéciales, promotions et avantages exclusifs sélectionnés pour vous.</p>
-        <div className="bp-hero-actions">
-          <button className="button button-primary" type="button" onClick={() => setZcOpen(true)}><CreditCard size={17} /> Recharger ma ZenCard</button>
-        </div>
-        <div className="bp-stats">
+        <p className="eyebrow light"><span /> {t.heroEyebrow ?? 'PLS'}</p>
+        <h1>{t.heroTitle ?? <>Bons Plans <em>&</em> ZenCard</>}</h1>
+        <p className="bp-hero-sub">{t.heroText ?? 'Offres spéciales, promotions et avantages exclusifs sélectionnés pour vous.'}</p>
+        {page.showZencardButton ? <div className="bp-hero-actions">
+          <button className="button button-primary" type="button" onClick={() => setZcOpen(true)}><CreditCard size={17} /> {t.buttonLabel ?? 'Recharger ma ZenCard'}</button>
+        </div> : null}
+        {page.showCounter ? <div className="bp-stats">
           <div><strong>{posters.length + cards.length}</strong><span>Offres actives</span></div>
           <div className="bp-stat-sep" />
           <div><strong>ZenCard</strong><span>Votre carte avantages</span></div>
-        </div>
+        </div> : null}
       </div>
     </section>
 
     <section className="bon-plan section">
       <div className="container">
         <div className="section-heading-center">
-          <p className="eyebrow"><span /> Offres & Promotions</p>
-          <h2>Nos bons plans <em>du moment.</em></h2>
+          <p className="eyebrow"><span /> {t.sectionEyebrow ?? 'Offres & Promotions'}</p>
+          <h2>{t.sectionTitle ?? <>Nos bons plans <em>du moment.</em></>}</h2>
         </div>
 
-        <div className="bp-grid">
+        <div className={page.columns === 3 ? 'bp-grid bp-grid--3' : 'bp-grid'}>
           {posters.map((o, i) => <div className="bp-card" key={o.id} onClick={() => setView(i)}>
             <span className="bp-badge">{o.badge || 'ZenCard'}</span>
             <div className="bp-img" style={{ backgroundImage: bg(o.image, 700) }} />
